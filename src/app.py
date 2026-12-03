@@ -55,9 +55,10 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
 :root{
-  --fond:#F7F8FA; --carte:#FFFFFF; --encre:#141B26; --encre-douce:#4C5768;
-  --trait:#D5DCE4; --trait-doux:#EAEEF3;
-  --accent:#0F6E6E; --accent-doux:#E2EFEE; --accent-fonce:#0B4F4F; --accent-clair:#7FD6CF;
+  --fond:#F4F7FA; --carte:#FFFFFF; --encre:#0A2A40; --encre-douce:#4A5E70;
+  --trait:#D3DEE7; --trait-doux:#E6EEF4;
+  --marine:#033047; --accent:#00679A; --accent-doux:#E2EFF7; --accent-fonce:#004C73; --accent-clair:#5EC2F0;
+  --citron:#C4D600; --citron-fonce:#A6B500; --cyan:#00B2FF;
   --vert:#2E7D5B; --vert-doux:#E6F2EC; --rouge:#A8352E; --rouge-doux:#F8E7E5;
   --titre:'Fraunces', Georgia, 'Times New Roman', serif;
   --texte:'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
@@ -131,12 +132,13 @@ button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover{
 
 /* ---------- Bandeau du haut ---------- */
 .bandeau{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap;
-  background:var(--encre);border-radius:12px;padding:1.1rem 1.6rem;margin-bottom:1.5rem}
+  background:linear-gradient(100deg,var(--marine) 0%,#00527C 55%,var(--accent) 100%);
+  border-radius:12px;padding:1.1rem 1.6rem;margin-bottom:1.5rem;border-bottom:4px solid var(--citron)}
 .bandeau-sur{font-family:var(--chiffre);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent-clair);font-weight:600}
+  color:var(--citron);font-weight:600}
 .bandeau-titre{font-family:var(--titre);font-size:1.55rem;font-weight:600;color:#FFFFFF;
   margin-top:.15rem;line-height:1.2}
-.bandeau-info{font-family:var(--chiffre);font-size:.82rem;color:#AEB9C7;text-align:right;line-height:1.6}
+.bandeau-info{font-family:var(--chiffre);font-size:.82rem;color:rgba(255,255,255,.78);text-align:right;line-height:1.6}
 
 /* ---------- Indicateur d'étapes ---------- */
 .etapes{display:flex;align-items:center;gap:.8rem;margin:0 0 1.5rem;flex-wrap:wrap}
@@ -168,12 +170,31 @@ button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover{
 .tuile{background:var(--carte);border:1px solid var(--trait-doux);border-radius:12px;padding:1.3rem 1.4rem;
   box-shadow:0 1px 2px rgba(20,27,38,.04)}
 .tuile-n{font-family:var(--chiffre);font-size:.88rem;font-weight:600;color:var(--accent);margin-bottom:.55rem}
+/* Les trois étapes : le fond se fonce d'une étape à l'autre, une flèche relie les cartes */
+.parcours .tuile{position:relative;border:none}
+.parcours .tuile.e1{background:#E8F2F9}
+.parcours .tuile.e2{background:#C9E1F0}
+.parcours .tuile.e3{background:linear-gradient(135deg,var(--accent) 0%,var(--marine) 100%)}
+.parcours .tuile.e3 .tuile-t{color:#FFFFFF}
+.parcours .tuile.e3 .tuile-d{color:rgba(255,255,255,.85)}
+.parcours .tuile-n{display:inline-block;padding:.25rem .65rem;border-radius:999px;background:var(--carte);
+  color:var(--accent);font-size:.8rem;letter-spacing:.04em}
+.parcours .tuile.e3 .tuile-n{background:var(--citron);color:var(--marine)}
+.parcours .tuile.e1::after, .parcours .tuile.e2::after{
+  content:"→";position:absolute;right:-1.35rem;top:50%;transform:translateY(-50%);z-index:2;
+  width:2.2rem;height:2.2rem;border-radius:50%;background:var(--citron);color:var(--marine);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;
+  box-shadow:0 2px 8px rgba(3,48,71,.18)}
+@media (max-width:820px){
+  .parcours .tuile.e1::after, .parcours .tuile.e2::after{
+    content:"↓";right:auto;left:50%;top:auto;bottom:-1.35rem;transform:translateX(-50%)}
+}
 .tuile-t{font-family:var(--titre);font-size:1.22rem;font-weight:600;color:var(--encre);
   margin-bottom:.4rem;line-height:1.25}
 .tuile-d{font-size:1.02rem;color:var(--encre-douce);line-height:1.55}
 .chiffre-v{font-family:var(--chiffre);font-size:2rem;font-weight:600;color:var(--encre);line-height:1.1}
 .chiffre-l{font-size:1rem;color:var(--encre-douce);margin-top:.4rem;line-height:1.45}
-.avis{background:var(--accent-doux);border:1px solid #BFDCD9;border-radius:10px;padding:1rem 1.3rem;
+.avis{background:var(--accent-doux);border:1px solid #B9D6E8;border-radius:10px;padding:1rem 1.3rem;
   font-size:1.02rem;color:var(--accent-fonce);line-height:1.55;margin:0 0 1.6rem;max-width:56rem}
 
 /* ---------- Messages ---------- */
@@ -203,24 +224,67 @@ button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover{
 .recap b{color:var(--encre);font-weight:600}
 
 /* ---------- Barre latérale ---------- */
-[data-testid="stSidebar"]{background:var(--encre)}
+/* Fond en dégradé : marine en haut, une lueur bleu pétrole, puis plus sombre en bas */
+[data-testid="stSidebar"]{
+  background:
+    radial-gradient(110% 40% at 0% 0%, rgba(0,178,255,.30) 0%, rgba(0,178,255,0) 60%),
+    linear-gradient(180deg, #00679A 0%, #034B6E 45%, #033047 100%);
+  border-right:3px solid var(--citron);
+}
 [data-testid="stSidebar"] *{color:#E6EBF1}
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{color:#E6EBF1 !important}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{color:rgba(255,255,255,.85) !important;font-size:.9rem !important}
 [data-testid="stSidebar"] [data-testid="stSliderThumbValue"]{display:none}
+[data-testid="stSidebar"] [role="slider"]{background:var(--citron) !important;box-shadow:0 0 0 4px rgba(196,214,0,.25) !important}
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"]{color:rgba(255,255,255,.7) !important;font-family:var(--chiffre)}
+
+/* Titres de rubrique */
 .lat-sur{font-family:var(--chiffre);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent-clair) !important;font-weight:600;margin-top:.4rem}
-.lat-titre{font-family:var(--titre);font-size:1.4rem;font-weight:600;color:#FFFFFF !important;margin:.2rem 0 .6rem}
-.lat-texte{font-size:1rem;line-height:1.55;color:#C3CCD7 !important;margin-bottom:.9rem}
-.lat-seuil{font-family:var(--chiffre);font-size:2.3rem;font-weight:600;color:var(--accent-clair) !important;
-  line-height:1;margin:.2rem 0 .1rem}
-.tab-seuil{width:100%;border-collapse:collapse;margin-top:.5rem}
-.tab-seuil th{font-family:var(--chiffre);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
-  color:#93A1B2 !important;text-align:right;padding:.45rem .35rem;border-bottom:1px solid #2C3846;font-weight:600}
-.tab-seuil td{padding:.55rem .35rem;text-align:right;border-bottom:1px solid #222D39;
+  color:var(--citron) !important;font-weight:600;margin:.4rem 0 .55rem}
+.lat-titre{font-family:var(--titre);font-size:1.4rem;font-weight:600;color:#FFFFFF !important;margin:.1rem 0 .4rem}
+.lat-texte{font-size:.95rem;line-height:1.55;color:rgba(255,255,255,.85) !important;margin-bottom:.8rem}
+.lat-sep{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0));margin:1.1rem 0 .9rem}
+
+/* Carte du seuil actif */
+.lat-carte{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;
+  padding:.9rem 1rem .85rem;margin:.2rem 0 .7rem}
+.lat-carte-haut{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.lat-seuil{font-family:var(--chiffre);font-size:2.3rem;font-weight:600;color:var(--citron) !important;line-height:1}
+.lat-profil{font-family:var(--chiffre);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+  padding:.3rem .6rem;border-radius:999px;background:rgba(196,214,0,.16);color:var(--citron) !important;
+  border:1px solid rgba(196,214,0,.5);white-space:nowrap}
+.lat-chiffres{display:flex;gap:1.2rem;margin-top:.75rem}
+.lat-chiffres div{font-size:.8rem;color:rgba(255,255,255,.7) !important;line-height:1.35}
+.lat-chiffres b{display:block;font-family:var(--chiffre);font-size:1.1rem;color:#FFFFFF !important;font-weight:600}
+
+/* Boutons de la barre latérale */
+[data-testid="stSidebar"] .stButton > button{min-height:2.7rem;border-radius:10px;justify-content:flex-start}
+[data-testid="stSidebar"] button[kind="secondary"], [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]{
+  background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.22) !important}
+[data-testid="stSidebar"] button[kind="secondary"] p, [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] p{
+  color:#E6EBF1 !important;font-size:.98rem !important}
+[data-testid="stSidebar"] button[kind="secondary"]:hover, [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover{
+  background:rgba(255,255,255,.12) !important;border-color:var(--citron) !important}
+[data-testid="stSidebar"] button[kind="primary"], [data-testid="stSidebar"] [data-testid="stBaseButton-primary"]{
+  background:var(--citron) !important;border:1px solid var(--citron) !important;
+  box-shadow:0 0 0 3px rgba(196,214,0,.22)}
+[data-testid="stSidebar"] button[kind="primary"] p, [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] p{
+  color:var(--marine) !important;font-size:.98rem !important}
+
+/* Tableau des seuils */
+.tab-cadre{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;
+  padding:.4rem .5rem .3rem;margin-top:1rem}
+.tab-seuil{width:100%;border-collapse:separate;border-spacing:0}
+.tab-seuil tbody tr:last-child td{border-bottom:none}
+.tab-seuil th{font-family:var(--chiffre);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.7) !important;text-align:right;padding:.45rem .5rem;border-bottom:1px solid rgba(255,255,255,.22);font-weight:600}
+.tab-seuil td{padding:.55rem .5rem;text-align:right;border-bottom:1px solid rgba(255,255,255,.06);
   font-family:var(--chiffre);font-size:.95rem}
 .tab-seuil th:first-child, .tab-seuil td:first-child{text-align:left}
-.tab-seuil tr.actif td{color:var(--accent-clair) !important;font-weight:600}
-.lat-note{font-size:.9rem;color:#93A1B2 !important;line-height:1.55;margin-top:.8rem}
+.tab-seuil tr.actif td{background:rgba(196,214,0,.18);color:var(--citron) !important;font-weight:600}
+.tab-seuil tr.actif td:first-child{border-radius:8px 0 0 8px}
+.tab-seuil tr.actif td:last-child{border-radius:0 8px 8px 0}
+.lat-note{font-size:.86rem;color:rgba(255,255,255,.7) !important;line-height:1.55;margin-top:.8rem}
 </style>
 """, unsafe_allow_html=True)
 
@@ -460,7 +524,7 @@ def generer_pdf(score, refuse, seuil, client, valeurs_shap, colonnes, nom_comple
     ]
     table = Table(profil, colWidths=[250, 200])
     table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F6E6E")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#00679A")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#F2F5F7"), colors.white]),
@@ -487,9 +551,43 @@ def generer_pdf(score, refuse, seuil, client, valeurs_shap, colonnes, nom_comple
 
 
 # ===============================================================
-# 7. BARRE LATÉRALE — LA POLITIQUE DE RISQUE
+# 7. BARRE LATÉRALE : NAVIGATION ET POLITIQUE DE RISQUE
 # ===============================================================
+# Trois profils de politique de risque, mesurés sur les prêts de 2017
+PROFILS = {
+    0.30: ("Prudente", "93 %", "28 %"),
+    0.50: ("Équilibrée", "69 %", "36 %"),
+    0.70: ("Commerciale", "27 %", "49 %"),
+}
+
+if "seuil" not in st.session_state:
+    st.session_state.seuil = 0.50
+
+
+def choisir_seuil(valeur):
+    """Appelée par un bouton de profil : place le curseur sur le seuil du profil."""
+    st.session_state.seuil = valeur
+
+
+def profil_actif(valeur):
+    for s, (nom, _, _) in PROFILS.items():
+        if abs(valeur - s) < 1e-6:
+            return s, nom
+    return None, "Personnalisé"
+
+
 with st.sidebar:
+    # ----- Navigation -----
+    st.markdown('<div class="lat-sur">Navigation</div>', unsafe_allow_html=True)
+    st.button("Accueil", use_container_width=True, on_click=aller, args=("accueil",),
+              type="primary" if st.session_state.page == "accueil" else "secondary", key="nav_accueil")
+    st.button("Nouvelle évaluation", use_container_width=True, on_click=nouvelle_evaluation,
+              type="primary" if st.session_state.page in ("identite", "dossier") else "secondary",
+              key="nav_nouvelle")
+
+    st.markdown('<div class="lat-sep"></div>', unsafe_allow_html=True)
+
+    # ----- Politique de risque -----
     st.markdown("""
 <div class="lat-sur">Politique de risque</div>
 <div class="lat-titre">Seuil de refus</div>
@@ -497,19 +595,41 @@ with st.sidebar:
 Plus le seuil est bas, plus la banque est prudente.</div>
 """, unsafe_allow_html=True)
 
-    seuil = st.slider("Seuil de refus", 0.05, 0.95, 0.50, 0.05, key="seuil", label_visibility="collapsed")
-    st.markdown(f'<div class="lat-seuil">{fr(seuil)}</div>', unsafe_allow_html=True)
+    # Carte du seuil actif (calculée avant le curseur, à partir de la valeur mémorisée)
+    seuil_courant = st.session_state.seuil
+    s_actif, nom_profil = profil_actif(seuil_courant)
+    chiffres = ""
+    if s_actif is not None:
+        _, rappel, precision = PROFILS[s_actif]
+        chiffres = (f'<div class="lat-chiffres"><div><b>{rappel}</b>défauts détectés</div>'
+                    f'<div><b>{precision}</b>alertes justes</div></div>')
+    st.markdown(f"""
+<div class="lat-carte">
+  <div class="lat-carte-haut"><span class="lat-seuil">{fr(seuil_courant)}</span>
+    <span class="lat-profil">{nom_profil}</span></div>
+  {chiffres}
+</div>
+""", unsafe_allow_html=True)
+
+    # Boutons de profil : un clic place le curseur sur le seuil correspondant
+    for s, (nom, _, _) in PROFILS.items():
+        st.button(f"{nom}  ·  {fr(s)}", use_container_width=True, on_click=choisir_seuil, args=(s,),
+                  type="primary" if s == s_actif else "secondary", key=f"profil_{nom}")
+
+    seuil = st.slider("Ajuster finement", 0.05, 0.95, step=0.05, key="seuil")
 
     lignes = ""
-    for s, rappel, precision in ((0.30, "93 %", "28 %"), (0.50, "69 %", "36 %"), (0.70, "27 %", "49 %")):
-        classe = ' class="actif"' if abs(seuil - s) < 1e-9 else ""
+    for s, (nom, rappel, precision) in PROFILS.items():
+        classe = ' class="actif"' if s == s_actif else ""
         lignes += f"<tr{classe}><td>{fr(s)}</td><td>{rappel}</td><td>{precision}</td></tr>"
 
     st.markdown(f"""
+<div class="tab-cadre">
 <table class="tab-seuil">
   <thead><tr><th>Seuil</th><th>Défauts détectés</th><th>Alertes justes</th></tr></thead>
   <tbody>{lignes}</tbody>
 </table>
+</div>
 <div class="lat-note">Mesuré sur les prêts de 2017. « Défauts détectés » est le rappel,
 « alertes justes » la précision. Baisser le seuil attrape plus de défauts, au prix de plus
 de fausses alertes.</div>
@@ -561,18 +681,18 @@ et comprenez sur quels éléments du dossier repose la décision.</div>
                   on_click=aller, args=("identite",), key="btn_commencer")
 
     st.markdown("""
-<div class="grille3">
-  <div class="tuile">
+<div class="grille3 parcours">
+  <div class="tuile e1">
     <div class="tuile-n">Étape 1</div>
     <div class="tuile-t">Identifier le demandeur</div>
     <div class="tuile-d">Nom et prénom, repris sur le rapport final.</div>
   </div>
-  <div class="tuile">
+  <div class="tuile e2">
     <div class="tuile-n">Étape 2</div>
     <div class="tuile-t">Saisir le dossier</div>
     <div class="tuile-d">Le prêt demandé, le profil de l'emprunteur et son historique de crédit.</div>
   </div>
-  <div class="tuile">
+  <div class="tuile e3">
     <div class="tuile-n">Étape 3</div>
     <div class="tuile-t">Lire la décision expliquée</div>
     <div class="tuile-d">Un score, une décision suggérée, les facteurs qui l'ont emportée,
